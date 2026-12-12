@@ -986,7 +986,7 @@ fn reverse_components_into[&h](heap: &!h Heap, left: list.List[Component], acc: 
 // order too.
 // The operations of `paths`, in document order.
 fn build_operations[&h, &s, &t, &n](heap: &!h Heap, src: &s [byte], tape: &t [int], names: &n [byte]) -> [heap] (list.List[Operation], int) {
-    var operations = list.List::Empty;
+    var operations: list.List[Operation] = list.List::Empty;
     let paths = json.get(src, tape, 0, "paths");
     var j = paths + 1;
     var left = json.count(tape, paths);
@@ -1022,7 +1022,7 @@ fn build_operations[&h, &s, &t, &n](heap: &!h Heap, src: &s [byte], tape: &t [in
 
 // The components of `components.schemas`, in document order.
 fn build_components[&h, &s, &t, &n](heap: &!h Heap, src: &s [byte], tape: &t [int], names: &n [byte]) -> [heap] (list.List[Component], int) {
-    var components = list.List::Empty;
+    var components: list.List[Component] = list.List::Empty;
     let comps = json.get(src, tape, 0, "components");
     if comps >= 0 && json.is_object(tape, comps) {
         let schemas = json.get(src, tape, comps, "schemas");

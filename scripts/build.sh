@@ -19,7 +19,7 @@ out=$1
 mkdir -p "$(dirname "$out")"
 if [ "$CANCHO" = "cancho" ] && [ ! -x "$CANCHO" ]; then
   REV=$(sed -n 's/^ *CANCHO_REV: *//p' "$here/.github/workflows/ci.yml")
-  (cd "$CANCHO_DIR" && git checkout "$REV" && cargo build --release -p cancho)
+  (cd "$CANCHO_DIR" && git checkout "$REV" && sh scripts/build-standalone.sh --seed --rev "$REV" --out target/release)
   CANCHO="$CANCHO_DIR/target/release/cancho"
 fi
-"$CANCHO" build --std --backend cranelift "$here/src/clientgen.cho" -o "$out"
+"$CANCHO" build --std "$here/src/clientgen.cho" -o "$out"
