@@ -5,7 +5,7 @@ on:
 
 env:
   CANCHO_REV: 431f76288e9bbcfa361f608e1355b55b2de25523
-  WEB_REV: e4dccd754c53468b2e8fd25dd7608a734e294d02
+  WEB_REV: d0aca11aac820e6362fe18fa5d83f94964b0828d
 
 jobs:
   build-and-test:
