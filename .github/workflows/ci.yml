@@ -67,7 +67,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: alpibrusl/cancho-schema
-          ref: 59a70285ff23af63a226bc56ff978feccb4cf8ca
+          ref: 78d550d3567e3733643435d3fd9c0fbb8cb785ba   # the one cancho-web pins at WEB_REV
           path: cancho-schema
       - name: Build the pinned compiler
         run: sh scripts/build-standalone.sh --seed --rev "$(git rev-parse HEAD)" --out target/release
